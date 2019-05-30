@@ -4,7 +4,7 @@
 
 ## A Cantilever Beam
 
-#### Description
+### Description
 
 A cantilever beam is a classic topology optimization example. The name refers to a beam and its applied forces: a beam with an anchor on one end and a hanging load on the other end. The crudest form of this design looks like solid rectangular prism. We will use the DML (Design Model Language) IDE to model and optimize a cantilever beam made out of nylon.
 
@@ -12,9 +12,8 @@ This tutorial assumes you have already built and installed [DML-IDE](https://git
 
 
 
-[TOC]
 
-#### Step 1:  Creating an initial volume
+### Step 1:  Creating an initial volume
 
 For creating 3D models that the IDE will use as input, you can use any 3D modeling application. 
 
@@ -25,9 +24,7 @@ For creating 3D models that the IDE will use as input, you can use any 3D modeli
 The IDE takes 3D models as input volumes -- these will be your non-optimized initial designs. A simple rectangular beam can be our starting design for the volume that we intend to optimize.
 
 
-
-![tutorial1](/home/sw3390/Pictures/tutorial1.png)
-
+![Rectangular prism beam 3D model](https://github.com/swyetzner/dml-ide/wiki/tutorial1.png)
 
 
 1. Create a model with the following parameters:
@@ -40,7 +37,7 @@ The IDE takes 3D models as input volumes -- these will be your non-optimized ini
 
 
 
-#### Step 2:  Basic DML
+### Step 2:  Basic DML
 
 Let's add the volume to a new dml file **beam.dml**. Create a new directory for both the STL file and the `.dml` file.
 
@@ -76,7 +73,7 @@ Now choose `Open -> beam.dml`. The model should load into the DML view.
 
 
 
-#### Step 3:  Add a load case
+### Step 3:  Add a load case
 
 We also need a representation for both the loads on the beam. The beam has an anchored  section and a section that has a hanging load attached. DML uses overlapping  volumes to describes both anchors and external forces. Portions of the main volume contained within the anchor volume or the external force volume will be subject to their effects.
 
@@ -86,9 +83,7 @@ We will be creating:
 * A volume surrounding the loaded portion of the beam
 
 
-
-![tutorial2](/home/sw3390/Pictures/tutorial2.png)
-
+![Load case 3D models](https://github.com/swyetzner/dml-ide/wiki/tutorial2.png)
 
 
 Some dimensions as a starting point:
@@ -125,9 +120,12 @@ Now we'll attach these volumes to our initial DML file via a load case:
 
 Feel free to load these into the IDE. You should see the new volumes overlapping the original beam. 
 
-![tutorial3](/home/sw3390/Pictures/tutorial3.png)
 
-#### Step 4:  Create a simulation
+![All volumes: DML View](https://github.com/swyetzner/dml-ide/wiki/tutorial3.png)
+
+
+
+### Step 4:  Create a simulation
 
 A simulation will require two more DML elements:
 
@@ -136,7 +134,7 @@ A simulation will require two more DML elements:
 
 
 
-##### Material
+#### Material
 
 DML enables the simulation of any material. A material is defined by these parameters:
 
@@ -156,7 +154,7 @@ Let's add nylon as our material for this simulation like so
 
 
 
-##### Simulation
+#### Simulation
 
 Now on to loading a simulation itself. A basic simulation may contain the following elements:
 
@@ -180,7 +178,7 @@ You should see that the IDE has converted the volume into a mass-spring system. 
 
 
 
-![tutorial4](/home/sw3390/Pictures/tutorial4.png)
+![Full view of an IDE simulation](https://github.com/swyetzner/dml-ide/wiki/tutorial4.png)
 
 
 
@@ -190,7 +188,7 @@ The **Simulation Settings** panel on the right will control the simulation. Try 
 
 
 
-#### Step 5:  Optimize
+### Step 5:  Optimize
 
 We want to optimize the topology of our beam -- that is we want to modify our lattice to achieve the greatest strength under load while minimizing material use. One strategy for doing this is will spring removal. The optimizer will remove a portion of the springs that have experienced the least max stress in their lifetime. The following snippet adds this form of optimizer to the simulation.
 
@@ -216,12 +214,11 @@ The fields above mean:
 You will see that the text on the graphics window has changed to reflect the optimization method and metrics. As the optimization progresses you will see this text change to reflect the current state of the optimization.
 
 
-
-![tutorial_op5](/home/sw3390/Desktop/tutorial_op5.gif)
-
+![Animation of an optimization working on the beam](https://github.com/swyetzner/dml-ide/wiki/tutorial_opt5.gif)
 
 
-#### Step 6: Next Steps (Optional)
+
+### Step 6: Next Steps (Optional)
 
 * Try adding another material (you can use this [listing](http://www.matweb.com/search/datasheet.aspx?matguid=9b5f50255e744d5d95e1f76a52485d53) for stainless steel or choose something else that's sufficiently different from nylon) . Now test the same simulation and optimization on both materials. How does this affect the final design? *Tip: you may find that a higher spring constant for less elastic structures requires a smaller simulation time step to run correctly.*
 * Change the load case on the beam such that force is parallel to the length of beam. How do the resulting micro-structures differ?
@@ -233,7 +230,7 @@ You will see that the text on the graphics window has changed to reflect the opt
 
 ------
 
-#### Appendix A:  An Overview of DML
+### Appendix A:  An Overview of DML
 
 DML uses an xml-like schema to describe model, simulations, and design optimizations. Let's look at a sample DML snippet below:
 
