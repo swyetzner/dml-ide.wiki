@@ -214,7 +214,7 @@ The fields above mean:
 You will see that the text on the graphics window has changed to reflect the optimization method and metrics. As the optimization progresses you will see this text change to reflect the current state of the optimization.
 
 
-![Animation of an optimization working on the beam](https://github.com/swyetzner/dml-ide/wiki/tutorial_opt5.gif)
+![Animation of an optimization working on the beam](https://github.com/swyetzner/dml-ide/wiki/tutorial_op5.gif)
 
 
 
