@@ -342,6 +342,7 @@ Overlays volumes on a primary volume and assigns specified external forces to th
 ###### **`Force`** 
 
 *[Optional]* Applies external force with an optional duration to underlying masses.
+There is a universal gravitational force in the *-y* direction applied to all masses. 
 
 - **`volume`**:  Reference to the ID of the volume overlay that defines the external force.
 - **`duration`**: *[Optional]* Time limit on the force in seconds. The force will disappear in the simulation once (T > duration). 
