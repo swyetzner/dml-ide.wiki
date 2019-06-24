@@ -169,6 +169,7 @@ Now on to loading a simulation itself. A basic simulation may contain the follow
            unit="0.15,0.15,0.15" 
            bardiam="0.02,0.02,0.02" 
            material="nylon"/>
+        <global acceleration="0.0,-9.8067,0.0"/>
 	<load id="hanging_load"/>
 </simulation>
 ```
@@ -276,7 +277,10 @@ DML uses an xml-like schema to describe model, simulations, and design optimizat
         
         <!-- Damping -->
 		<damping velocity="0"/>
-        
+
+        <!-- Gravity -->
+                <global acceleration="0.0,-9.8067,0.0"/>        
+
         <!-- Repeat -->
 		<repeat after="1.0 s" rotation="random"/>
         
@@ -373,6 +377,14 @@ Defines a lattice to arrange the mass-spring simulation.
 *[Optional]* Adds velocity damping to the simulation.
 
 - **`velocity`**: Multiplier for damped velocity; e.g. a value of 0.01 will damp the velocity by 1%.
+
+
+
+###### **`Global`**
+
+*[Optional]* Adds global acceleration to the simulation. This will usually be gravity.
+
+- **`acceleration`**: Vector for acceleration value.
 
 
 
