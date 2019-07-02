@@ -296,6 +296,11 @@ DML uses an xml-like schema to describe model, simulations, and design optimizat
 		<rule method="remove_low_stress" threshold="10%" frequency="5000"/>
 		<stop metric="weight" threshold="40%"/>
 	</optimization>
+
+   <!-- Output -->
+       <output id="model" simulation="cube">
+		<include volume="spin_force"/>
+	</output>
 </dml>
 ```
 
@@ -441,4 +446,30 @@ Defines an optimization stop condition.
 
 - **`threshold`**: Threshold at which to stop the optimization. For instance a value of 10% will stop the optimization when the `metric` has reached 10% of its start value.
 
+
+
+
+
+##### `Output`
+
+Configures an output model.
+
+- **`id`**: Identifier for an output that can be referenced in other elements.
+* **`simulation`**: Reference to the ID of the simulation that will be optimized.
+
+
+
+###### **`Include`**
+
+Includes an input volume in the output model. Equivalent to a boolean algebra union between the simulation output and the volume.
+
+- **`volume`**: Reference to the ID of the volume to include.
+
+
+
+###### **`Exclude`**
+
+Excludes an input volume from the output model. Equivalent to a boolean algebra difference (UNION(x,NOT(Y)) between the simulation output and the volume.
+
+- **`volume`**: Reference to the ID of the volume to exclude.
   
