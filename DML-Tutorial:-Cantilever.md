@@ -397,7 +397,7 @@ Defines a lattice to arrange the mass-spring simulation.
 
 *[Optional*] Resets the simulation back to original positions every time period. Stress metrics and time is retained.
 
-- **`after`**: Interval of the simulation to repeat at in seconds.
+- **`after`**: Interval of the simulation to repeat at in seconds. Or use string "optimize" as the value to repeat load cases after optimization.
 - **`rotation`**: Rotation to apply every repeat. Options are `%f %f %f` for a defined direction or `random` for a random direction.
 
 
@@ -413,9 +413,10 @@ Defines a lattice to arrange the mass-spring simulation.
 
 ###### **`Load`**
 
-Attaches a load case to the simulation.
+Attaches a load case or set of load cases to the simulation.
 
 - **`id`**: Reference to the ID of the load case that the simulation will apply.
+- **`queue`**: Lineup of load cases to run sequentially. The run time of each load case is determined by its maximum force `duration`. List of load case IDs separated by ',' in `load1, load2, load3` format.
 
   
 
