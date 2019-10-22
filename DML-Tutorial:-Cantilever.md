@@ -42,7 +42,6 @@ The IDE takes 3D models as input volumes -- these will be your non-optimized ini
 Let's add the volume to a new dml file **beam.dml**. Create a new directory for both the STL file and the `.dml` file.
 
 ````xml
-<?xml version="1.0" encoding="utf-16"?>
 <dml version="1.0" units="MKS"> <!-- version tag -->
 
   <!-- our new volume goes below -->
@@ -98,7 +97,6 @@ Name these `anchor_beam.stl` and `force_beam.stl`.
 Now we'll attach these volumes to our initial DML file via a load case:
 
 ````xml
-<?xml version="1.0" encoding="utf-16"?>
 <dml version="1.0" units="MKS"> <!-- version tag -->
 
 	<!-- main volume -->
@@ -238,7 +236,6 @@ DML uses an xml-like schema to describe model, simulations, and design optimizat
 
 
 ```xml
-<?xml version="1.0" encoding="utf-16"?>
 <!-- Example of a nylon cube with a small force applied to its corner -->
 <dml version="1.0" units="MKS">
 
