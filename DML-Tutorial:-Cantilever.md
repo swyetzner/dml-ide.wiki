@@ -364,13 +364,14 @@ Configures a mass-spring simulation of a primary volume.
 
 ###### **`Lattice`**
 
-Defines a lattice to arrange the mass-spring simulation.
+Defines a lattice to arrange the mass-spring simulation. Defining multiple lattices with their own volumes creates a lattice of variable density.
 
 - **`fill`**: The type of lattice fill. The options are `cubic` for a traditional grid and `space` for a randomized space lattice.
 - **`unit`**: The minimum unit distance between masses in meters. Currently only the X field is accessed during lattice creation. Uses the format `%f %f %f`.
 - **`bardiam`**: The bar diameter of springs. Affects simulation spring constant and 3D model export.
 - **`material`**: Reference to the ID of material that the lattice will simulate.
 - **`hull`**: Boolean to include hull vertices with a `space` lattice. Defaults to `true`.
+- **[Optional]`volume`**: The volume that the lattice will fill. If unspecified, defaults to the whole simulation volume.
 
 
 
