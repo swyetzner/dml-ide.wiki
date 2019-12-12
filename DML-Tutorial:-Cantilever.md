@@ -371,7 +371,7 @@ Defines a lattice to arrange the mass-spring simulation. Defining multiple latti
 - **`bardiam`**: The bar diameter of springs. Affects simulation spring constant and 3D model export.
 - **`material`**: Reference to the ID of material that the lattice will simulate.
 - **`hull`**: Boolean to include hull vertices with a `space` lattice. Defaults to `true`.
-- **[Optional]`volume`**: The volume that the lattice will fill. If unspecified, defaults to the whole simulation volume.
+- **`volume`**: *[Optional]* The volume that the lattice will fill. If unspecified, defaults to the whole simulation volume.
 
 
 
